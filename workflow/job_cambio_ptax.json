@@ -1,0 +1,103 @@
+{
+  "max_concurrent_runs": 1,
+  "name": "cambio_ptax_medalhao",
+  "parameters": [
+    {
+      "default": "cambio",
+      "name": "catalogo"
+    },
+    {
+      "default": "incremental",
+      "name": "modo_carga"
+    },
+    {
+      "default": "2024-01-01",
+      "name": "data_inicio"
+    },
+    {
+      "default": "",
+      "name": "data_referencia"
+    },
+    {
+      "default": "7",
+      "name": "janela_dias"
+    },
+    {
+      "default": "",
+      "name": "moedas"
+    }
+  ],
+  "schedule": {
+    "pause_status": "PAUSED",
+    "quartz_cron_expression": "0 0 20 ? * MON-FRI",
+    "timezone_id": "America/Sao_Paulo"
+  },
+  "tasks": [
+    {
+      "max_retries": 2,
+      "min_retry_interval_millis": 60000,
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/SEU_EMAIL/cambio-ptax-databricks/notebooks/01_ingestao_landing"
+      },
+      "task_key": "ingestao"
+    },
+    {
+      "depends_on": [
+        {
+          "task_key": "ingestao"
+        }
+      ],
+      "notebook_task": {
+        "base_parameters": {
+          "id_execucao": "{{tasks.ingestao.values.id_execucao}}"
+        },
+        "notebook_path": "/Workspace/Users/SEU_EMAIL/cambio-ptax-databricks/notebooks/02_bronze"
+      },
+      "task_key": "bronze"
+    },
+    {
+      "depends_on": [
+        {
+          "task_key": "bronze"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/SEU_EMAIL/cambio-ptax-databricks/notebooks/03_silver"
+      },
+      "task_key": "silver"
+    },
+    {
+      "depends_on": [
+        {
+          "task_key": "silver"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/SEU_EMAIL/cambio-ptax-databricks/notebooks/04_gold"
+      },
+      "task_key": "gold"
+    },
+    {
+      "depends_on": [
+        {
+          "task_key": "gold"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/SEU_EMAIL/cambio-ptax-databricks/notebooks/05_qualidade"
+      },
+      "task_key": "qualidade"
+    },
+    {
+      "depends_on": [
+        {
+          "task_key": "qualidade"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/SEU_EMAIL/cambio-ptax-databricks/notebooks/06_delta_governanca"
+      },
+      "task_key": "delta_governanca"
+    }
+  ]
+}
