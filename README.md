@@ -24,7 +24,7 @@ Carga de 02/01/2024 a 28/12/2026: **10 moedas e 37.380 boletins**, nenhum rejeit
 | 3. Dólar mais barato e mais caro em 2026 | Mais barato em maio (média de R$ 4,98) e mais caro em dezembro (R$ 5,69) |
 | 4. Dia da semana com maior oscilação do dólar | Sexta-feira (0,50% entre mínima e máxima do dia). Quarta-feira é o dia mais calmo (0,39%) |
 
-**Valor extremo investigado:** em 26/10/2026 o dólar subiu 9,19% em um dia, de R$ 5,0377 para R$ 5,5007. O valor foi conferido com fontes externas e é real: foi o primeiro dia útil após o segundo turno das eleições. Por isso a volatilidade de 2026 é maior que a de 2025.
+**Valor extremo investigado:** em 26/10/2026 o dólar subiu 9,19% em um dia, de R$ 5,0377 para R$ 5,5007. O valor foi conferido com fontes externas e é real: foi o primeiro dia útil após o segundo turno das eleições. O salto eleva a volatilidade média de 2026.
 
 ## Fonte de dados
 
