@@ -13,7 +13,18 @@ Uma área de suprimentos (cenário fictício) compra materiais em várias moedas
 3. Em que meses o dólar ficou mais caro e mais barato?
 4. Em que dia da semana a cotação oscila mais?
 
-As respostas estão no notebook [07_perguntas_negocio](notebooks/07_perguntas_negocio.py).
+## Resultados
+
+Carga de 02/01/2024 a 28/12/2026: **10 moedas e 37.380 boletins**, nenhum rejeitado. As consultas estão no notebook [07_perguntas_negocio](notebooks/07_perguntas_negocio.py).
+
+| Pergunta | Resposta |
+|---|---|
+| 1. Moedas que mais encareceram em 2026 | Coroa norueguesa (+4,11%), dólar americano (+3,03%) e dólar australiano (+0,26%). As outras sete caíram; a maior queda foi a da coroa sueca (-9,83%) |
+| 2. Maior risco cambial em 2026 | Iene, com volatilidade média de 14,26% ao ano, seguido do dólar americano (13,23%). O dólar australiano foi o mais estável (11,60%) |
+| 3. Dólar mais barato e mais caro em 2026 | Mais barato em maio (média de R$ 4,98) e mais caro em dezembro (R$ 5,69) |
+| 4. Dia da semana com maior oscilação do dólar | Sexta-feira (0,50% entre mínima e máxima do dia). Quarta-feira é o dia mais calmo (0,39%) |
+
+**Valor extremo investigado:** em 26/10/2026 o dólar subiu 9,19% em um dia, de R$ 5,0377 para R$ 5,5007. O valor foi conferido com fontes externas e é real: foi o primeiro dia útil após o segundo turno das eleições. Por isso a volatilidade de 2026 é maior que a de 2025.
 
 ## Fonte de dados
 
@@ -110,11 +121,15 @@ A primeira execução carrega tudo desde `data_inicio`. As seguintes buscam só 
 
 `ingestao → bronze → silver → gold → qualidade → delta_governanca`
 
-A configuração está em [workflow/job_cambio_ptax.json](workflow/job_cambio_ptax.json).
+A configuração está em [workflow/job_cambio_ptax.json](workflow/job_cambio_ptax.json), com `SEU_EMAIL` no lugar do usuário.
 
 ![DAG do Workflow](docs/evidencias/dag.png)
 
 ![Execução concluída](docs/evidencias/execucao.png)
+
+**Idempotência:** a segunda execução leu 10 arquivos novos de cotações e terminou com zero linhas inseridas e zero atualizadas na Silver.
+
+![Reexecução sem duplicar dados](docs/evidencias/reexecucao.png)
 
 ## Decisões técnicas
 
